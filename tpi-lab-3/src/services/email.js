@@ -44,8 +44,20 @@ export async function sendOrderConfirmation({ toEmail, orderSummary, pickupTimeT
     return { status: 'skipped', reason: 'EmailJS not configured' };
   }
 
-  const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
-  return response;
+  try {
+    console.log('Enviando email con:', { SERVICE_ID, TEMPLATE_ID, params });
+    const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
+    console.log('Email enviado exitosamente:', response);
+    return response;
+  } catch (error) {
+    console.error('Error al enviar email:', error);
+    console.error('Detalles del error:', {
+      text: error.text,
+      status: error.status,
+      response: error.response
+    });
+    throw error;
+  }
 }
 
 
