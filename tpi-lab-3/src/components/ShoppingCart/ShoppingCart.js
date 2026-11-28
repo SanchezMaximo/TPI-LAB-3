@@ -1,13 +1,36 @@
 import React, { useContext, useState } from "react";
 import { CartContext } from "../context/ShoppingCartProvider";
 import { ThemeContext } from "../context/ThemeContext";
-import { addDoc, collection, doc, getDoc, setDoc } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { useAuth } from "../context/authContext";
 import "./ShoppingCart.css";
 import PickUpTime from "../PickUpTime/PickUpTime";
 import { ToastContainer, toast } from "react-toastify";
 import { sendOrderConfirmation } from "../../services/email";
+
+// Ej: "Sábado 28 de noviembre a las 16:08 hs"
+const formatPickupTime = (date) => {
+  const weekday = date.toLocaleDateString("es-AR", { weekday: "long" });
+  const dayMonth = date.toLocaleDateString("es-AR", {
+    day: "numeric",
+    month: "long",
+  });
+  const time = date.toLocaleTimeString("es-AR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  const text = `${weekday} ${dayMonth} a las ${time} hs`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
 
 const ShoppingCart = () => {
   const { isDarkMode } = useContext(ThemeContext);
@@ -38,14 +61,21 @@ const ShoppingCart = () => {
       await setDoc(userPurchasesRef, {});
     }
 
+    // Identificador común a todos los productos de este pedido (se genera localmente, no escribe nada)
+    const orderId = doc(collection(db, "purchases")).id;
+
     cart.forEach((element) => {
       addDoc(collection(userPurchasesRef, "userPurchases"), {
+        orderId,
+        createdAt: serverTimestamp(),
         name: element.name,
         price: element.price,
         quantity: element.quantity,
         time: pickupTime.toString(),
       });
       addDoc(collection(db, "purchases", "adminRecord", "usersPurchases"), {
+        orderId,
+        createdAt: serverTimestamp(),
         user: user.email,
         name: element.name,
         price: element.price,
@@ -60,7 +90,9 @@ const ShoppingCart = () => {
           (p) => `- ${p.name} x ${p.quantity} (${p.price} c/u)`
         )
         .join("\n");
-      const pickupTimeText = pickupTime ? pickupTime.toString() : "No especificado";
+      const pickupTimeText = pickupTime
+        ? formatPickupTime(pickupTime)
+        : "No especificado";
       const res = await sendOrderConfirmation({
         toEmail: user.email,
         orderSummary,
@@ -68,12 +100,12 @@ const ShoppingCart = () => {
         totalPrice,
       });
       if (res && res.status === "skipped") {
-        toast.warn("Pedido registrado. Email no configurado en este entorno.");
+        toast.warn("Order placed. Email is not configured in this environment.");
       } else {
-        toast.success("¡Pedido recibido! Te enviamos un correo con instrucciones.");
+        toast.success("Order received! We sent you an email with instructions.");
       }
     } catch (err) {
-      toast.error("No pudimos enviar el email. Intentá más tarde.");
+      toast.error("We couldn't send the confirmation email. Please try again later.");
     }
     toast.info("Thank you for your purchase!");
     setCart([]);

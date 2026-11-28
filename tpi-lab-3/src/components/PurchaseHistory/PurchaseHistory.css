@@ -1,7 +1,9 @@
 .purchaseGroups {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* Columnas de mínimo 260px que se reacomodan según el ancho; en celular queda 1 columna */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 20px;
+  padding: 0 16px;
   margin-bottom: 0px;
 }
 
@@ -12,12 +14,12 @@
 }
 
 .groupContainer {
-  flex: 1 1 200px;
+  min-width: 0;
 }
 
 #titleP{
   color: white;
-  margin: 10px;
+  margin: 10px 0;
 }
 .textNoPurchase{
   color:white;

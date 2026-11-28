@@ -97,3 +97,103 @@
 .dark .linkCart:hover .cartCount{
   color: #fff;
 }
+
+/* ---- Filtro por categoría ---- */
+.productsToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 78px;
+}
+
+.productsToolbar .cartItems {
+  margin: 0 0 0 auto;
+  padding: 20px 0;
+}
+
+.categoryFilters {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.categoryChip {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #fdf9f4cf;
+  background-color: #fdf9f4cf;
+  color: #793a1c;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.categoryChip:hover {
+  background-color: #fdf9f4;
+}
+
+.categoryChip.active {
+  background-color: #793a1c;
+  color: #fdf9f4;
+}
+
+.categoryChip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.categoryCount {
+  opacity: 0.7;
+}
+
+.dark .categoryChip {
+  background-color: #2b2b2a;
+  border-color: #2b2b2a;
+  color: #fff;
+}
+
+.dark .categoryChip:hover {
+  background-color: #3a3a38;
+}
+
+.dark .categoryChip.active {
+  background-color: #fff;
+  border-color: #fff;
+  color: #222;
+}
+
+.noProducts {
+  color: #fdf9f4cf;
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.dark .noProducts {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .productsToolbar {
+    padding: 0 16px;
+  }
+
+  /* En celular: el carrito arriba a la derecha y los filtros debajo, deslizables */
+  .productsToolbar .cartItems {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
+    padding: 16px 0 4px;
+  }
+
+  .categoryFilters {
+    flex-basis: 100%;
+  }
+}

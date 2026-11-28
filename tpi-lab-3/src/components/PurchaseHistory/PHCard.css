@@ -1,12 +1,15 @@
 .purchasesCard {
   background-color: #fdf9f4cf;
   color: black;
-  margin: 10px;
+  margin: 10px 0;
   padding: 20px;
-  width: 250px;
+  width: 100%;
+  box-sizing: border-box;
   border-radius: 5px;
   border: none;
-  display: inline-block;
+  display: block;
+  /* Permite cortar emails largos (no tienen espacios) dentro de la tarjeta */
+  overflow-wrap: anywhere;
 }
 
 #PurchasesCard.dark {

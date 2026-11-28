@@ -51,7 +51,7 @@ function PagUsuario() {
   };
 
   return (
-    <div>
+    <div className="userListGrid">
       {userList.map((list) => (
         <div
           key={list.id}

@@ -2,26 +2,38 @@
   font-weight: bold ;
 }
 
+.userListGrid {
+  display: grid;
+  /* Tarjetas de mínimo 260px que se reacomodan según el ancho; en celular queda 1 columna */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  padding: 20px 16px;
+}
+
 .cardUsersLight{
   background-color: #fdf9f4cf;
   color: #222;
-  margin: 10px;
   padding: 20px;
-  width: 300px;
+  box-sizing: border-box;
+  min-width: 0;
   border-radius: 5px;
   border: none;
-  display: inline-grid;
+  display: grid;
+  align-content: start;
   position: relative;
+  overflow-wrap: anywhere;
 }
 
 
 .cardUsersDark {
-    margin: 10px;
     padding: 20px;
-    width: 300px;
+    box-sizing: border-box;
+    min-width: 0;
     border-radius: 5px;
     border: none;
-    display: inline-grid;
+    display: grid;
+    align-content: start;
+    overflow-wrap: anywhere;
     background-color: rgba(0, 0, 0, 0.233);
     color: white;
     border-style: solid;
